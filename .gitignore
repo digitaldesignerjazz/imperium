@@ -1,0 +1,39 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*~
+
+# Secrets, keys, and sensitive sovereignty data (critical for nodes)
+*.pem
+*.key
+*.crt
+/keys/
+/certs/
+*.env
+.env*
+
+# Runtime data and logs
+/data/
+/logs/
+*.log
+*.db
+*.sqlite
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temporary and backup
+*.tmp
+*.bak
+*~
+
+# Potential node-specific
+peers.json
+identity.json
