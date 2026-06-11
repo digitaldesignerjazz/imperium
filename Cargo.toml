@@ -1,0 +1,47 @@
+[package]
+name = "imperium"
+version = "0.1.0"
+edition = "2021"
+authors = ["Sven Normen Esslinger <sven@esslinger.co>", "Esslinger & Co."]
+description = "Sovereign Decentralized Digital Empire Platform. Rust-powered mesh networking, blockchain (QCoin/QNET), AI agent swarms, and hardware sovereignty stack."
+repository = "https://github.com/digitaldesignerjazz/imperium"
+license = "MIT"
+keywords = ["decentralized", "mesh-network", "blockchain", "ai-agents", "sovereignty", "p2p", "privacy", "rust"]
+categories = ["network-programming", "cryptography", "command-line-utilities", "simulation"]
+readme = "README.md"
+
+[dependencies]
+# Core async runtime for networking and agent swarms
+ tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync"] }
+
+# CLI parsing with derive for subcommands (node, agent, status, etc.)
+clap = { version = "4.5", features = ["derive", "env"] }
+
+# Error handling
+anyhow = "1"
+
+# Serialization for configs, messages, blockchain data
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Logging and observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Future expansions (uncomment as modules are implemented):
+# libp2p = { version = "0.53", features = ["tokio", "dns", "tcp", "quic", "noise", "yamux"] }  # or custom Yggdrasil
+# reqwest = { version = "0.12", features = ["json"] }  # for external LLM/agent APIs
+# rand = "0.8"  # for simulations, reputation
+
+[dev-dependencies]
+criterion = "0.5"  # for future benchmarks
+
+[[bin]]
+name = "imperium"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
